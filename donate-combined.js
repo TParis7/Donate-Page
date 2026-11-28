@@ -428,7 +428,7 @@ html.dn-active { scroll-behavior: smooth; }
   font-size: 15px; color: var(--dn-light-text);
   line-height: 1.65; margin-bottom: 22px;
 }
-#dn-root .dn-panel-bullets { display: flex; flex-direction: column; gap: 10px; margin-bottom: 24px; }
+#dn-root .dn-panel-bullets { display: flex; flex-direction: column; gap: 7px; margin-bottom: 24px; }
 #dn-root .dn-panel-bullet {
   display: flex; align-items: flex-start; gap: 10px;
   font-size: 14px; color: var(--dn-dark);
