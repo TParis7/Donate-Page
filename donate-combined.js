@@ -925,6 +925,126 @@ html.dn-active { scroll-behavior: smooth; }
   #dn-root .dn-trust-logo img.dn-trust-seal { width: 64px; height: 64px; }
 }
 
+/* ══════════════ Nov 29 2026 pass (Thomas): trust above the patrons, the Impact Report, a calmer patrons wall, a compact Other ways ══════════════ */
+/* Impact Report */
+#dn-root .dn-report { padding: 44px 32px; background: linear-gradient(135deg, #2a0a14 0%, var(--dn-maroon) 55%, #3a0c18 100%); color: #fff; }
+#dn-root .dn-report-inner { max-width: 880px; margin: 0 auto; display: grid; grid-template-columns: 190px 1fr; gap: 48px; align-items: center; }
+#dn-root .dn-report-cover { display: block; border-radius: 6px; overflow: hidden; box-shadow: 0 22px 44px -16px rgba(0,0,0,0.6), 0 0 0 1px rgba(255,255,255,0.08); transition: transform var(--dn-transition); }
+#dn-root .dn-report-cover:hover { transform: translateY(-3px); }
+#dn-root .dn-report-cover img { display: block; width: 100%; height: auto; aspect-ratio: 600 / 777; }
+#dn-root .dn-report .dn-section-header { text-align: left; margin-bottom: 0; }
+#dn-root .dn-report .dn-section-header h2 { color: #fff; max-width: none; margin: 0; }
+#dn-root .dn-report .dn-section-header p { color: rgba(255,255,255,0.7); max-width: 520px; margin: 12px 0 0; }
+#dn-root .dn-report .dn-btn-primary { margin-top: 24px; }
+
+/* Outcomes: four framed photos in a staggered strip (P3-owned photos from Drive) */
+#dn-root .dn-outcomes { padding: 44px 32px 60px; background: #fff; overflow: hidden; }
+#dn-root .dn-outcomes-inner { max-width: 1040px; margin: 0 auto; }
+#dn-root .dn-outcomes .dn-section-header { margin-bottom: 30px; }
+#dn-root .dn-outcomes-strip { display: grid; grid-template-columns: repeat(4, 1fr); gap: 22px; align-items: start; padding: 0 8px; }
+#dn-root .dn-outcome { margin: 0; background: #fff; padding: 8px 8px 0; border-radius: 12px; box-shadow: 0 18px 36px -20px rgba(74,16,32,0.38), 0 0 0 1px rgba(0,0,0,0.04); transition: transform var(--dn-transition); }
+#dn-root .dn-outcome:nth-child(odd) { transform: translateY(14px) rotate(-1.2deg); }
+#dn-root .dn-outcome:nth-child(even) { transform: translateY(-6px) rotate(1deg); }
+#dn-root .dn-outcome:hover { transform: translateY(-8px); }
+#dn-root .dn-outcome img { display: block; width: 100%; height: auto; aspect-ratio: 4 / 5; object-fit: cover; border-radius: 6px; }
+#dn-root .dn-outcome figcaption { font-size: 12px; font-weight: 600; color: var(--dn-light-text); text-align: center; padding: 9px 4px 10px; line-height: 1.3; }
+
+/* Patrons wall: one card, three tier rows, names as an even list */
+#dn-root .dn-patrons { padding: 40px 32px; border-top: 0; }
+#dn-root .dn-patrons-inner { max-width: 1040px; }
+#dn-root .dn-patrons-stack {
+  gap: 0; margin-top: 0; background: #fff;
+  border: 1px solid var(--dn-border); border-radius: 20px; overflow: hidden;
+  box-shadow: 0 14px 36px -22px rgba(74,16,32,0.28);
+}
+#dn-root .dn-patron-tier,
+#dn-root .dn-patron-tier.dn-tier-founders,
+#dn-root .dn-patron-tier.dn-tier-champions,
+#dn-root .dn-patron-tier.dn-tier-visionaries {
+  grid-template-columns: 190px 1fr; gap: 24px;
+  padding: 22px 28px; background: none;
+  border: 0; border-radius: 0; text-align: left;
+}
+#dn-root .dn-patron-tier.dn-tier-founders { background: linear-gradient(90deg, rgba(217,58,58,0.06) 0%, rgba(217,58,58,0) 70%); }
+#dn-root .dn-patron-tier + .dn-patron-tier { border-top: 1px solid var(--dn-border); }
+#dn-root .dn-patron-tier:hover { box-shadow: none; }
+#dn-root .dn-tier-head { display: grid; grid-template-columns: 34px 1fr; column-gap: 12px; row-gap: 2px; align-items: center; }
+#dn-root .dn-patron-icon { grid-row: 1 / span 2; width: 34px; height: 34px; border-radius: 10px; margin: 0; }
+#dn-root .dn-patron-icon svg { width: 17px; height: 17px; }
+#dn-root .dn-tier-name { font-size: 1rem; }
+#dn-root .dn-tier-names {
+  display: flex; flex-wrap: wrap; gap: 4px 22px;
+  font-size: 0.95rem; line-height: 1.6; padding-top: 5px; text-align: left;
+}
+#dn-root .dn-tier-names .dn-sep { display: none; }
+#dn-root .dn-patron-tier.dn-tier-founders .dn-tier-names { font-weight: 600; }
+#dn-root .dn-patrons-cta { margin-top: 18px; }
+#dn-root .dn-patrons-cta a { white-space: nowrap; }
+
+@media (max-width: 991px) {
+  #dn-root .dn-report, #dn-root .dn-patrons, #dn-root .dn-outcomes { padding-left: 20px; padding-right: 20px; }
+  #dn-root .dn-outcomes-strip { grid-template-columns: repeat(4, 200px); overflow-x: auto; scroll-snap-type: x mandatory; padding: 16px 20px 24px; margin: 0 -20px; scrollbar-width: none; }
+  #dn-root .dn-outcomes-strip::-webkit-scrollbar { display: none; }
+  #dn-root .dn-outcome { scroll-snap-align: center; }
+}
+@media (max-width: 768px) {
+  #dn-root .dn-report, #dn-root .dn-patrons, #dn-root .dn-outcomes { padding-top: 32px; padding-bottom: 32px; }
+  #dn-root .dn-outcomes-strip { grid-template-columns: repeat(4, 170px); gap: 14px; }
+  #dn-root .dn-outcome:nth-child(n) { transform: none; }
+  #dn-root .dn-outcomes .dn-section-header { margin-bottom: 8px; }
+  #dn-root .dn-report-inner { grid-template-columns: 1fr; gap: 24px; justify-items: center; }
+  #dn-root .dn-report-cover { width: 150px; }
+  #dn-root .dn-report .dn-section-header { text-align: center; }
+  #dn-root .dn-report .dn-section-header p { margin-left: auto; margin-right: auto; }
+  #dn-root .dn-report-text { text-align: center; }
+  #dn-root .dn-report .dn-btn-primary { margin-top: 20px; padding: 14px 24px; font-size: 14px; }
+
+  #dn-root .dn-patron-tier,
+  #dn-root .dn-patron-tier.dn-tier-founders,
+  #dn-root .dn-patron-tier.dn-tier-champions,
+  #dn-root .dn-patron-tier.dn-tier-visionaries { grid-template-columns: 1fr; gap: 10px; padding: 18px 18px; text-align: left; }
+  #dn-root .dn-patron-tier.dn-tier-founders { background: linear-gradient(180deg, rgba(217,58,58,0.06) 0%, rgba(217,58,58,0) 100%); }
+  #dn-root .dn-tier-head { align-items: center; }
+  #dn-root .dn-patron-icon { margin: 0; }
+  #dn-root .dn-tier-names { font-size: 0.9rem; line-height: 1.55; gap: 2px 16px; padding-top: 0; text-align: left; }
+
+}
+
+/* Hero rethink (Nov 29 2026, Thomas): legitimacy and impact instead of raw counts. The old stat row and impact card stay in the markup, hidden. */
+#dn-root .dn-hero-legit { display: flex; align-items: center; gap: 16px; margin-top: 32px; padding-top: 24px; border-top: 1px solid rgba(255,255,255,0.12); }
+#dn-root .dn-hero-legit .dn-hero-seal img { width: 64px; height: 64px; }
+#dn-root .dn-hero-legit-text { display: flex; flex-direction: column; gap: 2px; }
+#dn-root .dn-hero-legit-text strong { font-family: 'Bricolage Grotesque', sans-serif; font-size: 1.05rem; font-weight: 600; color: #fff; line-height: 1.3; }
+#dn-root .dn-hero-legit-text span { font-size: 0.8rem; color: rgba(255,255,255,0.6); }
+#dn-root .dn-hero-proof {
+  width: 100%; max-width: 460px; padding: 14px 14px 20px;
+  background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.12); border-radius: 24px;
+  -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px);
+  box-shadow: 0 30px 70px -20px rgba(0,0,0,0.5);
+}
+#dn-root .dn-hero-photo { margin: 0; }
+#dn-root .dn-hero-photo img { display: block; width: 100%; height: 228px; object-fit: cover; object-position: center 30%; border-radius: 14px; }
+#dn-root .dn-hero-photo figcaption { display: flex; align-items: baseline; gap: 10px; padding: 14px 6px 0; }
+#dn-root .dn-hero-photo .dn-num { font-family: 'Bricolage Grotesque', sans-serif; font-size: 1.6rem; font-weight: 700; color: #fff; line-height: 1.1; flex: none; }
+#dn-root .dn-hero-photo .dn-lbl { font-size: 0.82rem; color: rgba(255,255,255,0.65); line-height: 1.35; }
+#dn-root .dn-hero-press { margin: 16px 6px 0; padding-top: 14px; border-top: 1px solid rgba(255,255,255,0.12); }
+#dn-root .dn-hero-press-lbl { display: block; font-size: 11px; font-weight: 600; letter-spacing: 1px; text-transform: uppercase; color: rgba(255,255,255,0.5); margin-bottom: 10px; }
+#dn-root .dn-hero-press-row { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+#dn-root .dn-hero-press-row img { display: block; height: 34px; width: auto; max-width: 64px; object-fit: contain; filter: brightness(0) invert(1); opacity: 0.85; }
+#dn-root .dn-hero-press-row img.dn-press-color { filter: none; opacity: 1; height: 40px; }
+@media (max-width: 991px) {
+  #dn-root .dn-hero-visual { max-width: 460px; }
+}
+@media (max-width: 768px) {
+  #dn-root .dn-hero-legit { justify-content: center; text-align: left; margin-top: 26px; padding-top: 22px; }
+  #dn-root .dn-hero-proof { padding: 0; background: none; border: 0; box-shadow: none; -webkit-backdrop-filter: none; backdrop-filter: none; }
+  #dn-root .dn-hero-photo { display: none; }
+  #dn-root .dn-hero-press { margin: 0; padding-top: 0; border-top: 0; text-align: center; }
+  #dn-root .dn-hero-press-row { gap: 8px; }
+  #dn-root .dn-hero-press-row img { height: 28px; max-width: 48px; }
+  #dn-root .dn-hero-press-row img.dn-press-color { height: 34px; }
+}
+
 /* Chrome family (Sep 2026 parity pass). Family only: the nav, overlay and footer are body-level siblings that inherit Webflow's body line-height (30.006px), the value every nav measurement depends on, so line-height is never set here. Element selectors as well as the containers, because Webflow's compiled stylesheet sets Inter directly on .p3-nav-cta, .p3-footer-col-title, .p3-footer-tagline and .pp-mob-overlay-link, and a direct rule beats inheritance. */
 .p3-nav, .pp-mob-overlay, .p3-footer, .p3-nav .p3-nav-links a, .p3-nav .p3-nav-link, .p3-nav .p3-nav-cta, .pp-mob-overlay a, .pp-mob-overlay .pp-mob-overlay-link, .pp-mob-overlay .pp-mob-overlay-cta, .p3-footer h4, .p3-footer p, .p3-footer a, .p3-footer .p3-footer-col-title, .p3-footer .p3-footer-tagline, .p3-footer .p3-footer-location, .p3-footer .p3-footer-link { font-family: 'Plus Jakarta Sans', sans-serif; }
 
@@ -1044,14 +1164,18 @@ html.dn-active { scroll-behavior: smooth; }
         </a>
         <a href="#dn-give-now" class='dn-btn-ghost'>Donation Options</a>
       </div>
-      <div class='dn-hero-trust'>
+      <div class='dn-hero-trust' hidden style="display:none">
         <div class='dn-hero-trust-stat'><div class='dn-num'>100%</div><div class='dn-lbl'>Tax-deductible</div></div>
         <div class='dn-hero-trust-stat'><div class='dn-num'>$100K+</div><div class='dn-lbl'>In monthly scholarships</div></div>
         <a class='dn-hero-seal' href="https://app.candid.org/profile/9676735/pulse-of-perseverance-82-3649154" target="_blank" rel="noopener" title="View our Candid profile"><img src="${IMG_BASE}candid-seal-platinum-2026.png" alt="Candid Platinum Seal of Transparency 2026" width="76" height="76"></a>
       </div>
+      <div class='dn-hero-legit'>
+        <a class='dn-hero-seal' href="https://app.candid.org/profile/9676735/pulse-of-perseverance-82-3649154" target="_blank" rel="noopener" title="View our Candid profile"><img src="${IMG_BASE}candid-seal-platinum-2026.png" alt="Candid Platinum Seal of Transparency 2026" width="64" height="64"></a>
+        <div class='dn-hero-legit-text'><strong>Registered 501(c)(3) nonprofit</strong><span>EIN 82-3649154 &middot; Gifts are tax-deductible</span></div>
+      </div>
     </div>
     <div class='dn-hero-visual'>
-      <div class='dn-impact-card'>
+      <div class='dn-impact-card' hidden style="display:none">
         <h3>Rapidly <span class="dn-accent">Growing</span> Community.</h3>
         <p>Help us reach 3,000 students by December.</p>
         <div class='dn-impact-stats'>
@@ -1063,6 +1187,23 @@ html.dn-active { scroll-behavior: smooth; }
         <div class='dn-impact-progress'>
           <div class='dn-impact-progress-row'><span>Path to 3,000 students</span><strong>1,200 / 3,000</strong></div>
           <div class='dn-impact-track'><div class='dn-impact-fill'></div></div>
+        </div>
+      </div>
+      <div class='dn-hero-proof'>
+        <figure class='dn-hero-photo'>
+          <img src="${IMG_BASE}hero-scholarship.webp" alt="A P3 scholarship winner holding his award check with P3's founders" width="880" height="597">
+          <figcaption><span class='dn-num'>$100K+</span><span class='dn-lbl'>in scholarships awarded to students since 2018</span></figcaption>
+        </figure>
+        <div class='dn-hero-press'>
+          <span class='dn-hero-press-lbl'>Featured &amp; recognized</span>
+          <div class='dn-hero-press-row'>
+            <img src="${IMG_BASE}press-logos/abc-news.png" alt="ABC News" loading="lazy">
+            <img src="${IMG_BASE}press-logos/new-york-times.png" alt="The New York Times" loading="lazy">
+            <img src="${IMG_BASE}press-logos/today-show.png" alt="TODAY Show" loading="lazy">
+            <img src="${IMG_BASE}press-logos/telly.png" alt="The Telly Awards" loading="lazy">
+            <img src="${IMG_BASE}press-logos/webby.png" alt="The Webby Awards" loading="lazy">
+            <img class='dn-press-color' src="${IMG_BASE}press-logos/anthem-gold-2026.png" alt="2026 Anthem Awards Gold Winner" loading="lazy">
+          </div>
         </div>
       </div>
     </div>
@@ -1194,6 +1335,9 @@ html.dn-active { scroll-behavior: smooth; }
           <span style="flex:1">Company not listed?</span>
           <a href="mailto:thomas@pulseofp3.org" style="color:var(--dn-crimson);font-weight:600;font-size:12.5px">We'll help &rarr;</a>
         </div>
+        <div class='dn-benev-logo-row dn-thrivent-row' style="margin-top:12px">
+          <span><strong style="color:var(--dn-dark)">Thrivent member?</strong> Direct your Choice Dollars to Pulse of Perseverance Project through Thrivent Choice.</span>
+        </div>
       </div>
     </div>
 
@@ -1233,6 +1377,73 @@ html.dn-active { scroll-behavior: smooth; }
           <div class='dn-impact-tile-stat'><span class='dn-num'>100%</span> <span class='dn-lbl'>free for students</span></div>
         </div>
       </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ TRUST ═══ -->
+<section class='dn-trust'>
+  <div class='dn-trust-inner'>
+    <div class='dn-section-header'>
+      <span class="dn-section-tag dn-tag-dark">Verified &amp; Transparent</span>
+      <h2>Your trust, <span class="dn-accent">independently verified</span>.</h2>
+      <p>P3 is a registered 501(c)(3) nonprofit with full transparency across the sector's major accountability platforms.</p>
+    </div>
+    <div class='dn-trust-grid'>
+      <a class='dn-trust-card' href="https://app.candid.org/profile/9676735/pulse-of-perseverance-82-3649154" target="_blank" rel="noopener">
+        <div class='dn-trust-logo'><img class='dn-trust-seal' src="${IMG_BASE}candid-seal-platinum-2026.png" alt="Candid Platinum Seal of Transparency 2026" width="76" height="76" loading="lazy"></div>
+        <h4>Candid Platinum Seal</h4>
+        <p>Candid's highest Seal of Transparency. See our 990, governance, and program results in full detail.</p>
+        <span class='dn-trust-link'>View profile <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg></span>
+      </a>
+      <a class='dn-trust-card' href="mailto:thomas@pulseofp3.org?subject=Benevity%20Workplace%20Giving" rel="noopener">
+        <div class='dn-trust-logo'><img src="${IMG_BASE}Benevity.png" alt="Benevity" loading="lazy"></div>
+        <h4>Benevity Workplace</h4>
+        <p>Accessible through 20,000+ corporate giving portals. Unique identifier: 82-3649154. We'll help you find us.</p>
+        <span class='dn-trust-meta'>ID &middot; 82-3649154</span>
+      </a>
+      <div class='dn-trust-card'>
+        <div class='dn-trust-logo'><span class='dn-irs'>IRS 501(c)(3)</span></div>
+        <h4>Federal Tax-Exempt</h4>
+        <p>Your donations are fully tax-deductible to the extent allowed by law. Receipts issued on every gift.</p>
+        <span class='dn-trust-meta'>EIN &middot; 82-3649154</span>
+      </div>
+    </div>
+  </div>
+</section>
+<!-- ═══ OUTCOMES (Nov 28 2026, Thomas) ═══ -->
+<section class='dn-outcomes' id='dn-outcomes'>
+  <div class='dn-outcomes-inner'>
+    <div class='dn-section-header'>
+      <span class="dn-section-tag dn-tag-crimson">Outcomes</span>
+      <h2>Outcomes you can <span class="dn-accent">see</span>.</h2>
+      <p>Students graduating, winning scholarships and stepping into white coats.</p>
+    </div>
+    <div class='dn-outcomes-strip'>
+      <figure class='dn-outcome'><img src="${IMG_BASE}outcome-graduation.webp" alt="A P3 student in cap and gown on graduation day with his mentor" width="480" height="600" loading="lazy"><figcaption>Graduation day</figcaption></figure>
+      <figure class='dn-outcome'><img src="${IMG_BASE}outcome-white-coat.webp" alt="A mentor in his white coat beside his mentee in scrubs" width="480" height="600" loading="lazy"><figcaption>Mentor and mentee</figcaption></figure>
+      <figure class='dn-outcome'><img src="${IMG_BASE}outcome-gala.webp" alt="A scholarship winner holding her certificate at the P3 scholarship gala" width="480" height="600" loading="lazy"><figcaption>Scholarship gala</figcaption></figure>
+      <figure class='dn-outcome'><img src="${IMG_BASE}outcome-coats.webp" alt="A student and a physician in white coats at a white coat ceremony" width="480" height="600" loading="lazy"><figcaption>White coat ceremony</figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ IMPACT REPORT (Nov 29 2026) ═══ -->
+<section class='dn-report' id='dn-report'>
+  <div class='dn-report-inner'>
+    <a class='dn-report-cover' href="https://drive.google.com/file/d/1Z4Ut00CNDaDnOla9-gCBinfzL8AKMzG2/view?usp=drive_link" target="_blank" rel="noopener" aria-label="Open the 2026 Impact Report">
+      <img src="${IMG_BASE}impact-report-2026-cover.webp" alt="Cover of the P3 Annual Report 2026, Built to launch" width="600" height="777" loading="lazy">
+    </a>
+    <div class='dn-report-text'>
+      <div class='dn-section-header'>
+        <span class="dn-section-tag dn-tag-light">Impact Report 2026</span>
+        <h2>See what your gifts <span class="dn-accent">made possible</span>.</h2>
+        <p>Mentorship, scholarships, student milestones and our financials, all in one report.</p>
+      </div>
+      <a class='dn-btn-primary' href="https://drive.google.com/file/d/1Z4Ut00CNDaDnOla9-gCBinfzL8AKMzG2/view?usp=drive_link" target="_blank" rel="noopener">
+        Download the Impact Report
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v12"/><polyline points="6 11 12 17 18 11"/><line x1="5" y1="20" x2="19" y2="20"/></svg>
+      </a>
     </div>
   </div>
 </section>
@@ -1307,39 +1518,10 @@ html.dn-active { scroll-behavior: smooth; }
   </div>
 </section>
 
-<!-- ═══ TRUST ═══ -->
-<section class='dn-trust'>
-  <div class='dn-trust-inner'>
-    <div class='dn-section-header'>
-      <span class="dn-section-tag dn-tag-dark">Verified &amp; Transparent</span>
-      <h2>Your trust, <span class="dn-accent">independently verified</span>.</h2>
-      <p>P3 is a registered 501(c)(3) nonprofit with full transparency across the sector's major accountability platforms.</p>
-    </div>
-    <div class='dn-trust-grid'>
-      <a class='dn-trust-card' href="https://app.candid.org/profile/9676735/pulse-of-perseverance-82-3649154" target="_blank" rel="noopener">
-        <div class='dn-trust-logo'><img class='dn-trust-seal' src="${IMG_BASE}candid-seal-platinum-2026.png" alt="Candid Platinum Seal of Transparency 2026" width="76" height="76" loading="lazy"></div>
-        <h4>Candid Platinum Seal</h4>
-        <p>Candid's highest Seal of Transparency. See our 990, governance, and program results in full detail.</p>
-        <span class='dn-trust-link'>View profile <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg></span>
-      </a>
-      <a class='dn-trust-card' href="mailto:thomas@pulseofp3.org?subject=Benevity%20Workplace%20Giving" rel="noopener">
-        <div class='dn-trust-logo'><img src="${IMG_BASE}Benevity.png" alt="Benevity" loading="lazy"></div>
-        <h4>Benevity Workplace</h4>
-        <p>Accessible through 20,000+ corporate giving portals. Unique identifier: 82-3649154. We'll help you find us.</p>
-        <span class='dn-trust-meta'>ID &middot; 82-3649154</span>
-      </a>
-      <div class='dn-trust-card'>
-        <div class='dn-trust-logo'><span class='dn-irs'>IRS 501(c)(3)</span></div>
-        <h4>Federal Tax-Exempt</h4>
-        <p>Your donations are fully tax-deductible to the extent allowed by law. Receipts issued on every gift.</p>
-        <span class='dn-trust-meta'>EIN &middot; 82-3649154</span>
-      </div>
-    </div>
-  </div>
-</section>
 
 <!-- ═══ OTHER WAYS ═══ -->
-<section class='dn-other-ways'>
+<!-- Hidden Nov 28 2026 (Thomas): no interest in these routes all year; kept for later. -->
+<section class='dn-other-ways' hidden style="display:none">
   <div class='dn-other-ways-inner'>
     <div class='dn-section-header'>
       <span class="dn-section-tag dn-tag-light">Beyond the usual</span>
