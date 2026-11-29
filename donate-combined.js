@@ -572,6 +572,9 @@ html.dn-active { scroll-behavior: smooth; }
   letter-spacing: -0.005em; line-height: 1.25;
 }
 #dn-root .dn-impact-tile p { font-size: 0.92rem; color: var(--dn-light-text); line-height: 1.55; margin: 0; }
+/* phones get the short text and the headline break (Thomas, Nov 29 2026) */
+#dn-root .dn-impact-tile p .dn-t-short { display: none; }
+@media (min-width: 769px) { #dn-root .dn-br-m { display: none; } }
 #dn-root .dn-impact-tile-stat {
   display: inline-flex; align-items: baseline; gap: 5px;
   margin-top: 8px;
@@ -1007,6 +1010,13 @@ html.dn-active { scroll-behavior: smooth; }
   #dn-root .dn-tier-head { align-items: center; }
   #dn-root .dn-patron-icon { margin: 0; }
   #dn-root .dn-tier-names { font-size: 0.9rem; line-height: 1.55; gap: 2px 16px; padding-top: 0; text-align: left; }
+  /* centred on phones: icon, tier and amount as one group, names under it (Thomas, Nov 29 2026) */
+  #dn-root .dn-patron-tier,
+  #dn-root .dn-patron-tier.dn-tier-founders,
+  #dn-root .dn-patron-tier.dn-tier-champions,
+  #dn-root .dn-patron-tier.dn-tier-visionaries { text-align: center; }
+  #dn-root .dn-tier-head { grid-template-columns: 34px auto; justify-content: center; text-align: left; }
+  #dn-root .dn-tier-names { justify-content: center; text-align: center; }
 
 }
 
@@ -1102,6 +1112,11 @@ html.dn-active { scroll-behavior: smooth; }
   #dn-root .dn-impact-tile p { font-size: 14px; line-height: 1.5; }
   #dn-root .dn-impact-tile-stat { justify-content: flex-start; }
   #dn-root .dn-impact-tile-stat .dn-lbl { font-size: 12px; }
+  /* shorter text, and the photo as tall as the text beside it, so the card balances at every phone width (Thomas, Nov 29 2026) */
+  #dn-root .dn-impact-tile { align-items: stretch; }
+  #dn-root .dn-impact-tile-photo { height: auto; min-height: 88px; }
+  #dn-root .dn-impact-tile p .dn-t-long { display: none; }
+  #dn-root .dn-impact-tile p .dn-t-short { display: inline; }
 
   /* Trust: one row per mark, readable text */
   #dn-root .dn-trust .dn-section-header p { display: none; }
@@ -1457,7 +1472,7 @@ html.dn-active { scroll-behavior: smooth; }
   <div class='dn-impact-inner'>
     <div class='dn-section-header'>
       <span class="dn-section-tag dn-tag-crimson">Your Impact</span>
-      <h2>Where every dollar <span class="dn-accent">goes to work</span>.</h2>
+      <h2>Where every dollar <br class="dn-br-m"><span class="dn-accent">goes to work</span>.</h2>
       <p>89&cent; of every dollar funds programs. Here's the breakdown, in plain English.</p>
     </div>
     <div class='dn-impact-grid'>
@@ -1465,7 +1480,7 @@ html.dn-active { scroll-behavior: smooth; }
         <div class='dn-impact-tile-photo' style="background-image:url('${IMG_BASE}Scholarships.jpg')"></div>
         <div class='dn-impact-tile-body'>
           <h3>Monthly Scholarships</h3>
-          <p>Every month, we award scholarships directly to students through the P3 app &mdash; no essay gatekeeping, just opportunity.</p>
+          <p><span class="dn-t-long">Every month, we award scholarships directly to students through the P3 app &mdash; no essay gatekeeping, just opportunity.</span><span class="dn-t-short">Awarded every month, straight to students in the P3 app.</span></p>
           <div class='dn-impact-tile-stat'><span class='dn-num'>12+</span> <span class='dn-lbl'>awarded annually</span></div>
         </div>
       </div>
@@ -1473,7 +1488,7 @@ html.dn-active { scroll-behavior: smooth; }
         <div class='dn-impact-tile-photo' style="background-image:url('${IMG_BASE}Matching.jpg')"></div>
         <div class='dn-impact-tile-body'>
           <h3>Mentor Matching</h3>
-          <p>Your gift covers the vetting, onboarding, and AI-powered smart matching of professional mentors to mentees who need them.</p>
+          <p><span class="dn-t-long">Your gift covers the vetting, onboarding, and AI-powered smart matching of professional mentors to mentees who need them.</span><span class="dn-t-short">Vetting, onboarding and smart matching for every mentor.</span></p>
           <div class='dn-impact-tile-stat'><span class='dn-num'>1,200<span class='dn-unit'>+</span></span> <span class='dn-lbl'>users matched</span></div>
         </div>
       </div>
@@ -1481,7 +1496,7 @@ html.dn-active { scroll-behavior: smooth; }
         <div class='dn-impact-tile-photo' style="background-image:url('${IMG_BASE}Mobile-app.jpg'); background-position: center center;"></div>
         <div class='dn-impact-tile-body'>
           <h3>App Infrastructure</h3>
-          <p>The P3 app stays free and forever will. Servers, security, and engineering make the mission run &mdash; and your gift keeps it up.</p>
+          <p><span class="dn-t-long">The P3 app stays free and forever will. Servers, security, and engineering make the mission run &mdash; and your gift keeps it up.</span><span class="dn-t-short">Servers, security and engineering that keep it free.</span></p>
           <div class='dn-impact-tile-stat'><span class='dn-num'>100%</span> <span class='dn-lbl'>free for students</span></div>
         </div>
       </div>
@@ -2095,6 +2110,36 @@ html.dn-active { scroll-behavior: smooth; }
     '}';
   var st = document.createElement('style');
   st.id = 'p3-nav-wide';
+  st.textContent = css;
+  (document.head || document.documentElement).appendChild(st);
+})();
+/* p3-phone v1 (Nov 29 2026). Source: Website Folder/site-chrome/phone.js, applied with rail.js, navwide.js and
+   seasonal-strip/strip.js by apply-rail.py (inside the p3-rail block of the nine public-page bundles).
+   Phones and small tablets: a page's pair of call-to-action buttons sits side by side instead of stacked
+   (Thomas, Nov 29 2026: "most pages ... except for the home page"). Each pair is named by its page's own row
+   class, so the homepage (not listed) keeps its stacked buttons. The rules carry !important because the pages
+   stack these rows with their own, sometimes id-scoped, rules; nothing outside these rows is touched.
+   Labels never wrap: the buttons share the row equally while their labels fit, and a longer label takes the
+   room it needs. */
+(function () {
+  if (window.__p3Phone) return;
+  window.__p3Phone = 1;
+  var ROWS = [
+    '.fm-hero-buttons',          // /for-students, /for-mentors: hero
+    '#ab-root .ab-hero-buttons', // /about: hero
+    '#ab-root .cta-buttons',     // /about: closing call to action
+    '.sch-hero-buttons',         // /scholarships: hero
+    '.wa-hero-cta-row',          // /platform: hero
+    '#dn-root .dn-hero-actions'  // /donate: hero
+  ];
+  var row = ROWS.map(function (r) { return 'html body ' + r; }).join(', ');
+  var btn = ROWS.map(function (r) { return 'html body ' + r + ' > a, html body ' + r + ' > button'; }).join(', ');
+  var css = '@media (max-width: 768px) {' +
+    row + ' { display: flex !important; flex-direction: row !important; flex-wrap: nowrap !important; align-items: stretch !important; justify-content: center !important; gap: 10px !important; width: 100% !important; max-width: 440px !important; margin-left: auto !important; margin-right: auto !important; }' +
+    btn + ' { flex: 1 1 0 !important; min-width: max-content !important; width: auto !important; margin: 0 !important; padding-left: 14px !important; padding-right: 14px !important; font-size: clamp(12.5px, 3.6vw, 14px) !important; white-space: nowrap !important; justify-content: center !important; text-align: center !important; }' +
+    '}';
+  var st = document.createElement('style');
+  st.id = 'p3-phone';
   st.textContent = css;
   (document.head || document.documentElement).appendChild(st);
 })();
