@@ -1397,7 +1397,7 @@ html.dn-active { scroll-behavior: smooth; }
       <h4 class="p3-footer-col-title">About</h4>
       <a class="p3-footer-link" href="https://www.pulseofp3.org/about/about">Our Story</a>
       <a class="p3-footer-link" href="https://www.pulseofp3.org/about/about#team">Team</a>
-      <a class="p3-footer-link" href="https://drive.google.com/file/d/1IrFocCsboO6mLZsG3GAlHjmKv_V7a9Sn/view?usp=drive_link" target="_blank" rel="noopener">Annual Report</a>
+      <a class="p3-footer-link" href="https://drive.google.com/file/d/1Z4Ut00CNDaDnOla9-gCBinfzL8AKMzG2/view?usp=drive_link" target="_blank" rel="noopener">Annual Report</a>
       <a class="p3-footer-link" href="/about/about#press">Press</a>
     </div>
     <div class="p3-footer-col">
