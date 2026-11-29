@@ -1045,6 +1045,106 @@ html.dn-active { scroll-behavior: smooth; }
   #dn-root .dn-hero-press-row img.dn-press-color { height: 34px; }
 }
 
+/* ══════════════ Phone pass (Nov 29 2026, Thomas: "optimize the Donate page for mobile as we will run some campaigns on social media").
+   Visitors arrive cold from Instagram, Facebook, LinkedIn and TikTok in-app browsers. Everything here is inside max-width: 768px,
+   so desktop and tablet are untouched. Nothing is deleted: anything left out on phones is hidden with CSS. ══════════════ */
+#dn-root .dn-pic { display: contents; }
+#dn-root .dn-pic source { display: none; }
+#dn-root .dn-nowrap { white-space: nowrap; }
+#dn-root .dn-mgive { display: none; }
+@media (max-width: 768px) {
+  /* Hero: a little tighter so Give Now sits higher on small phones */
+  #dn-root .dn-hero { padding: 100px 20px 36px; }
+  #dn-root .dn-hero h1 { margin-bottom: 12px; }
+  #dn-root .dn-hero-sub { margin-bottom: 22px; }
+  #dn-root .dn-hero-actions { gap: 10px; }
+  #dn-root .dn-hero-actions .dn-btn-primary, #dn-root .dn-hero-actions .dn-btn-ghost { min-height: 52px; font-size: 15px; }
+  #dn-root .dn-hero-legit { margin-top: 22px; padding-top: 20px; }
+  #dn-root .dn-hero-legit-text span { font-size: 13px; }
+
+  /* Give section: the amount comes before the button, the button is full width, the long explainer stays out of the way */
+  #dn-root .dn-give-now { scroll-margin-top: 36px; }
+  #dn-root .dn-give-now .dn-section-header { margin-bottom: 16px; }
+  #dn-root .dn-give-now .dn-section-header p { display: none; }
+  #dn-root .dn-give-tabs { margin-bottom: 12px; }
+  #dn-root .dn-give-tab { min-height: 58px; padding: 13px 4px 8px; gap: 3px; justify-content: center; }
+  #dn-root .dn-give-tab svg { width: 18px; height: 18px; }
+  #dn-root .dn-give-tab .dn-tab-title { font-size: 14px; }
+  #dn-root .dn-give-tab .dn-tab-sub { display: none; }
+  #dn-root .dn-tab-pill { top: -11px; left: 50%; right: auto; transform: translateX(-50%); white-space: nowrap; font-size: 10px; padding: 2px 8px; }
+  #dn-root .dn-give-panel.dn-active { display: flex; flex-direction: column; gap: 0; padding: 18px 16px 20px; }
+  #dn-root .dn-give-panel .dn-panel-left { display: contents; }
+  #dn-root .dn-give-panel .dn-panel-left h3 { order: 1; font-size: 21px; margin: 0 0 14px; text-align: center; }
+  #dn-root .dn-give-panel .dn-panel-right { order: 2; padding: 14px; border-radius: 14px; }
+  #dn-root .dn-give-panel .dn-panel-cta { order: 3; display: flex; justify-content: center; width: 100%; min-height: 54px; margin-top: 16px; font-size: 16px; }
+  #dn-root .dn-give-panel .dn-panel-meta { order: 4; margin-top: 10px; text-align: center; font-size: 13px; }
+  #dn-root .dn-give-panel .dn-panel-bullets { order: 5; width: 100%; margin: 18px 0 0; padding-top: 16px; border-top: 1px solid var(--dn-border); gap: 8px; }
+  #dn-root .dn-give-panel .dn-lede { order: 6; display: none; }
+  #dn-root .dn-panel-right h4 { font-size: 13px; margin-bottom: 10px; text-align: center; }
+  #dn-root .dn-amount-grid { gap: 8px; margin-bottom: 12px; }
+  #dn-root .dn-amount-chip { min-height: 64px; padding: 10px 6px; font-size: 19px; display: flex; flex-direction: column; align-items: center; justify-content: center; }
+  #dn-root .dn-amount-chip .dn-impact { font-size: 12px; line-height: 1.3; margin-top: 2px; }
+  #dn-root .dn-amount-chip:hover { transform: none; }
+  #dn-root .dn-amount-chip.dn-custom { flex-direction: row; min-height: 52px; font-size: 15px; }
+  #dn-root .dn-amount-chip.dn-custom input { font-size: 18px; width: 96px; min-height: 32px; }
+  #dn-root .dn-give-panel .dn-benev-logo-row { font-size: 13px; padding-top: 12px; line-height: 1.45; }
+
+  /* Your Impact: photo and text side by side instead of three tall cards */
+  #dn-root .dn-impact-grid { gap: 12px; }
+  #dn-root .dn-impact-tile { display: grid; grid-template-columns: 88px 1fr; gap: 14px; align-items: start; padding: 14px; text-align: left; border-radius: 16px; }
+  #dn-root .dn-impact-tile:hover { transform: none; }
+  #dn-root .dn-impact-tile-photo { width: 88px; height: 88px; border-radius: 12px; }
+  #dn-root .dn-impact-tile:nth-child(1) .dn-impact-tile-photo { background-image: url('${IMG_BASE}m/scholarships.webp') !important; }
+  #dn-root .dn-impact-tile:nth-child(2) .dn-impact-tile-photo { background-image: url('${IMG_BASE}m/matching.webp') !important; }
+  #dn-root .dn-impact-tile:nth-child(3) .dn-impact-tile-photo { background-image: url('${IMG_BASE}m/mobile-app.webp') !important; }
+  #dn-root .dn-impact-tile-body { padding: 0; gap: 6px; align-items: flex-start; }
+  #dn-root .dn-impact-tile h3 { font-size: 1.05rem; }
+  #dn-root .dn-impact-tile p { font-size: 14px; line-height: 1.5; }
+  #dn-root .dn-impact-tile-stat { justify-content: flex-start; }
+  #dn-root .dn-impact-tile-stat .dn-lbl { font-size: 12px; }
+
+  /* Trust: one row per mark, readable text */
+  #dn-root .dn-trust .dn-section-header p { display: none; }
+  #dn-root .dn-trust-grid { grid-template-columns: 1fr; gap: 10px; }
+  #dn-root .dn-trust-grid .dn-trust-card, #dn-root .dn-trust-grid .dn-trust-card:last-child:nth-child(odd) {
+    display: grid; grid-template-columns: 72px 1fr; column-gap: 14px; row-gap: 4px; align-items: start; padding: 16px; grid-column: auto;
+  }
+  #dn-root .dn-trust-grid .dn-trust-card > * { grid-column: 2; }
+  #dn-root .dn-trust-grid .dn-trust-card .dn-trust-logo,
+  #dn-root .dn-trust-grid .dn-trust-card:last-child:nth-child(odd) .dn-trust-logo { grid-column: 1; grid-row: 1 / span 3; height: 64px; margin: 0; justify-content: center; }
+  #dn-root .dn-trust-grid .dn-trust-logo img { max-width: 72px; }
+  #dn-root .dn-trust-grid .dn-trust-logo img.dn-trust-seal { width: 60px; height: 60px; }
+  #dn-root .dn-trust-logo .dn-irs { font-size: 14px; line-height: 1.15; text-align: center; }
+  #dn-root .dn-trust-card h4 { font-size: 13px; }
+  #dn-root .dn-trust-card p { font-size: 14px; line-height: 1.5; }
+  #dn-root .dn-trust-card .dn-trust-link, #dn-root .dn-trust-card .dn-trust-meta { justify-self: start; font-size: 13px; margin-top: 4px; }
+
+  /* Smaller labels up to a readable size */
+  #dn-root .dn-outcome figcaption { font-size: 13px; }
+  #dn-root .dn-tier-amt { font-size: 12px; }
+  #dn-root .dn-patrons-cta a { display: inline-block; padding: 12px 4px; border-bottom: 0; text-decoration: underline; text-underline-offset: 4px; text-decoration-color: rgba(217,58,58,0.35); }
+
+  /* Sticky Give Now bar */
+  #dn-root .dn-mgive {
+    display: block; position: fixed; left: 0; right: 0; bottom: 0; z-index: 900;
+    padding: 0 16px max(12px, env(safe-area-inset-bottom)); pointer-events: none;
+    transform: translateY(calc(100% + 24px)); opacity: 0; visibility: hidden;
+    transition: transform 0.3s cubic-bezier(0.2, 0.8, 0.2, 1), opacity 0.2s, visibility 0s linear 0.3s;
+  }
+  #dn-root .dn-mgive.dn-show { transform: none; opacity: 1; visibility: visible; transition: transform 0.3s cubic-bezier(0.2, 0.8, 0.2, 1), opacity 0.2s, visibility 0s; }
+  #dn-root .dn-mgive-btn {
+    pointer-events: auto; display: flex; align-items: center; justify-content: center; gap: 8px;
+    width: 100%; max-width: 440px; min-height: 52px; margin: 0 auto; border-radius: 100px;
+    background: var(--dn-crimson); color: #fff; font-size: 16px; font-weight: 700;
+    box-shadow: 0 10px 28px -6px rgba(74,16,32,0.55), 0 0 0 1px rgba(255,255,255,0.18);
+    -webkit-tap-highlight-color: transparent;
+  }
+  #dn-root .dn-mgive-btn:active { background: var(--dn-crimson-dark); }
+}
+@media (max-width: 768px) and (prefers-reduced-motion: reduce) {
+  #dn-root .dn-mgive, #dn-root .dn-mgive.dn-show { transition: none; }
+}
+
 /* Chrome family (Sep 2026 parity pass). Family only: the nav, overlay and footer are body-level siblings that inherit Webflow's body line-height (30.006px), the value every nav measurement depends on, so line-height is never set here. Element selectors as well as the containers, because Webflow's compiled stylesheet sets Inter directly on .p3-nav-cta, .p3-footer-col-title, .p3-footer-tagline and .pp-mob-overlay-link, and a direct rule beats inheritance. */
 .p3-nav, .pp-mob-overlay, .p3-footer, .p3-nav .p3-nav-links a, .p3-nav .p3-nav-link, .p3-nav .p3-nav-cta, .pp-mob-overlay a, .pp-mob-overlay .pp-mob-overlay-link, .pp-mob-overlay .pp-mob-overlay-cta, .p3-footer h4, .p3-footer p, .p3-footer a, .p3-footer .p3-footer-col-title, .p3-footer .p3-footer-tagline, .p3-footer .p3-footer-location, .p3-footer .p3-footer-link { font-family: 'Plus Jakarta Sans', sans-serif; }
 
@@ -1191,24 +1291,32 @@ html.dn-active { scroll-behavior: smooth; }
       </div>
       <div class='dn-hero-proof'>
         <figure class='dn-hero-photo'>
-          <img src="${IMG_BASE}hero-scholarship.webp" alt="A P3 scholarship winner holding his award check with P3's founders" width="880" height="597">
+          <picture class='dn-pic'><source media="(max-width: 768px)" srcset="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7"><img src="${IMG_BASE}hero-scholarship.webp" alt="A P3 scholarship winner holding his award check with P3's founders" width="880" height="597"></picture>
           <figcaption><span class='dn-num'>$100K+</span><span class='dn-lbl'>in scholarships awarded to students since 2018</span></figcaption>
         </figure>
         <div class='dn-hero-press'>
           <span class='dn-hero-press-lbl'>Featured &amp; recognized</span>
           <div class='dn-hero-press-row'>
-            <img src="${IMG_BASE}press-logos/abc-news.png" alt="ABC News" loading="lazy">
-            <img src="${IMG_BASE}press-logos/new-york-times.png" alt="The New York Times" loading="lazy">
-            <img src="${IMG_BASE}press-logos/today-show.png" alt="TODAY Show" loading="lazy">
-            <img src="${IMG_BASE}press-logos/telly.png" alt="The Telly Awards" loading="lazy">
-            <img src="${IMG_BASE}press-logos/webby.png" alt="The Webby Awards" loading="lazy">
-            <img class='dn-press-color' src="${IMG_BASE}press-logos/anthem-gold-2026.png" alt="2026 Anthem Awards Gold Winner" loading="lazy">
+            <picture class='dn-pic'><source media="(max-width: 768px)" srcset="${IMG_BASE}m/abc-news.webp"><img src="${IMG_BASE}press-logos/abc-news.png" alt="ABC News" loading="lazy"></picture>
+            <picture class='dn-pic'><source media="(max-width: 768px)" srcset="${IMG_BASE}m/new-york-times.webp"><img src="${IMG_BASE}press-logos/new-york-times.png" alt="The New York Times" loading="lazy"></picture>
+            <picture class='dn-pic'><source media="(max-width: 768px)" srcset="${IMG_BASE}m/today-show.webp"><img src="${IMG_BASE}press-logos/today-show.png" alt="TODAY Show" loading="lazy"></picture>
+            <picture class='dn-pic'><source media="(max-width: 768px)" srcset="${IMG_BASE}m/telly.webp"><img src="${IMG_BASE}press-logos/telly.png" alt="The Telly Awards" loading="lazy"></picture>
+            <picture class='dn-pic'><source media="(max-width: 768px)" srcset="${IMG_BASE}m/webby.webp"><img src="${IMG_BASE}press-logos/webby.png" alt="The Webby Awards" loading="lazy"></picture>
+            <picture class='dn-pic'><source media="(max-width: 768px)" srcset="${IMG_BASE}m/anthem-gold-2026.webp"><img class='dn-press-color' src="${IMG_BASE}press-logos/anthem-gold-2026.png" alt="2026 Anthem Awards Gold Winner" loading="lazy"></picture>
           </div>
         </div>
       </div>
     </div>
   </div>
 </section>
+
+<!-- ═══ MOBILE GIVE BAR (Nov 29 2026): phones only, shows between the hero and the give section and below it, hides over the footer ═══ -->
+<div class='dn-mgive' aria-hidden="true">
+  <a href="#dn-give-now" class='dn-mgive-btn' tabindex="-1">
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+    Give Now
+  </a>
+</div>
 
 <!-- ═══ GIVE NOW ═══ -->
 <section class='dn-give-now' id='dn-give-now'>
@@ -1403,7 +1511,7 @@ html.dn-active { scroll-behavior: smooth; }
         <span class='dn-trust-meta'>ID &middot; 82-3649154</span>
       </a>
       <div class='dn-trust-card'>
-        <div class='dn-trust-logo'><span class='dn-irs'>IRS 501(c)(3)</span></div>
+        <div class='dn-trust-logo'><span class='dn-irs'>IRS <span class='dn-nowrap'>501(c)(3)</span></span></div>
         <h4>Federal Tax-Exempt</h4>
         <p>Your donations are fully tax-deductible to the extent allowed by law. Receipts issued on every gift.</p>
         <span class='dn-trust-meta'>EIN &middot; 82-3649154</span>
@@ -1613,6 +1721,65 @@ html.dn-active { scroll-behavior: smooth; }
     if (_nav) document.body.insertBefore(_nav, root);
     if (_ovr) document.body.insertBefore(_ovr, root);
     if (_ftr) document.body.appendChild(_ftr);
+  })();
+
+  // ═══ 5b. PHONES (Nov 29 2026) ═══
+  // Sticky Give Now bar: shown once the hero's buttons are off screen, hidden while the give section or the footer is on screen.
+  (function mobileGiveBar() {
+    var bar = root.querySelector('.dn-mgive');
+    var btn = bar && bar.querySelector('a');
+    var heroCta = root.querySelector('.dn-hero-actions');
+    var give = root.querySelector('#dn-give-now');
+    var foot = document.querySelector('.p3-footer');
+    if (!bar || !btn || !heroCta || !give || !('IntersectionObserver' in window)) return;
+    var seen = { hero: true, give: false, foot: false };
+    function apply() {
+      var show = !seen.hero && !seen.give && !seen.foot;
+      bar.classList.toggle('dn-show', show);
+      bar.setAttribute('aria-hidden', show ? 'false' : 'true');
+      btn.tabIndex = show ? 0 : -1;
+    }
+    var io = new IntersectionObserver(function(entries) {
+      entries.forEach(function(e) {
+        seen[e.target === heroCta ? 'hero' : e.target === give ? 'give' : 'foot'] = e.isIntersecting;
+      });
+      apply();
+    });
+    io.observe(heroCta); io.observe(give); if (foot) io.observe(foot);
+  })();
+
+  // Links to the give section: on phones, land with the payment tabs just under the fixed bar; and honour
+  // /donate#dn-give-now on arrival (campaign links), which the browser cannot do itself because this page is injected after load.
+  (function giveAnchors() {
+    var give = root.querySelector('#dn-give-now');
+    if (!give) return;
+    var phone = window.matchMedia ? window.matchMedia('(max-width: 768px)') : null;
+    var still = window.matchMedia ? window.matchMedia('(prefers-reduced-motion: reduce)') : null;
+    var tabs = root.querySelector('.dn-give-tabs');
+    function goGive(smooth) {
+      var nav = document.querySelector('.p3-nav'), navH = nav ? nav.offsetHeight : 64;
+      // Phones land on the tabs, so the amounts and the Give button fit the first screen; wider screens on the section.
+      var onPhone = phone && phone.matches && tabs;
+      var y = (onPhone ? tabs : give).getBoundingClientRect().top + window.pageYOffset - navH + (onPhone ? -14 : 28);
+      window.scrollTo({ top: Math.max(0, y), behavior: smooth && !(still && still.matches) ? 'smooth' : 'auto' });
+    }
+    root.querySelectorAll('a[href="#dn-give-now"]').forEach(function(a) {
+      a.addEventListener('click', function(e) {
+        if (!phone || !phone.matches) return;
+        e.preventDefault(); e.stopPropagation();
+        goGive(true);
+        if (history.replaceState) history.replaceState(null, '', '#dn-give-now');
+      });
+    });
+    if (location.hash === '#dn-give-now') setTimeout(function() { goGive(false); }, 60);
+  })();
+
+  // In-app browsers (Instagram, Facebook, Messenger, LinkedIn, TikTok, Snapchat, X): they have no tabs, and some drop or
+  // misroute target=_blank. Open the giving pages and other links in the same view so Back returns here.
+  (function inAppLinks() {
+    var ua = navigator.userAgent || '';
+    if (!/Instagram|FBAN|FBAV|FB_IAB|FBIOS|Messenger|LinkedInApp|musical_ly|TikTok|BytedanceWebview|Bytedance|Snapchat|Twitter/i.test(ua)) return;
+    root.querySelectorAll('a[target="_blank"]').forEach(function(a) { a.removeAttribute('target'); });
   })();
 
   // ═══ 5. BEHAVIOR ═══
