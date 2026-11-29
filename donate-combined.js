@@ -1023,7 +1023,7 @@ html.dn-active { scroll-behavior: smooth; }
   box-shadow: 0 30px 70px -20px rgba(0,0,0,0.5);
 }
 #dn-root .dn-hero-photo { margin: 0; }
-#dn-root .dn-hero-photo img { display: block; width: 100%; height: 228px; object-fit: cover; object-position: center 30%; border-radius: 14px; }
+#dn-root .dn-hero-photo img { display: block; width: 100%; height: 228px; object-fit: cover; object-position: center top; border-radius: 14px; }
 #dn-root .dn-hero-photo figcaption { display: flex; align-items: baseline; gap: 10px; padding: 14px 6px 0; }
 #dn-root .dn-hero-photo .dn-num { font-family: 'Bricolage Grotesque', sans-serif; font-size: 1.6rem; font-weight: 700; color: #fff; line-height: 1.1; flex: none; }
 #dn-root .dn-hero-photo .dn-lbl { font-size: 0.82rem; color: rgba(255,255,255,0.65); line-height: 1.35; }
