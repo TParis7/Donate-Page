@@ -937,7 +937,7 @@ html.dn-active { scroll-behavior: smooth; }
 #dn-root .dn-report-cover img { display: block; width: 100%; height: auto; aspect-ratio: 600 / 777; }
 #dn-root .dn-report .dn-section-header { text-align: left; margin-bottom: 0; }
 #dn-root .dn-report .dn-section-header h2 { color: #fff; max-width: none; margin: 0; }
-#dn-root .dn-report .dn-section-header p { color: rgba(255,255,255,0.7); max-width: 520px; margin: 12px 0 0; }
+#dn-root .dn-report .dn-section-header p { color: rgba(255,255,255,0.7); max-width: 620px; margin: 12px 0 0; }
 #dn-root .dn-report .dn-btn-primary { margin-top: 24px; }
 
 /* Outcomes: four framed photos in a staggered strip (P3-owned photos from Drive) */
@@ -951,6 +951,33 @@ html.dn-active { scroll-behavior: smooth; }
 #dn-root .dn-outcome:hover { transform: translateY(-8px); }
 #dn-root .dn-outcome img { display: block; width: 100%; height: auto; aspect-ratio: 4 / 5; object-fit: cover; border-radius: 6px; }
 #dn-root .dn-outcome figcaption { font-size: 12px; font-weight: 600; color: var(--dn-light-text); text-align: center; padding: 9px 4px 10px; line-height: 1.3; }
+
+/* Outcomes: small framed photos floating in the gutters and beside the headline (Thomas, Nov 30 2026: "keep the photo collage motif").
+   Same idea as the .fm-gs-bubble circles on /for-students, as polaroids. Decorative; desktop only; still under reduced motion. */
+#dn-root .dn-outcomes { position: relative; scroll-margin-top: 24px; }
+#dn-root .dn-outcomes-inner { position: relative; z-index: 1; }
+#dn-root .dn-floats { position: absolute; inset: 0; pointer-events: none; z-index: 0; }
+#dn-root .dn-float {
+  --dn-w: clamp(84px, calc(50vw - 560px), 128px);
+  --dn-dx: clamp(0px, calc((50vw - 640px) * 0.3), 26px);
+  position: absolute; display: block; width: var(--dn-w); height: auto; max-width: none;
+  padding: 6px 6px 18px; background: #fff; border-radius: 4px;
+  box-shadow: 0 14px 26px -14px rgba(74,16,32,0.42), 0 0 0 1px rgba(0,0,0,0.05);
+  transform: rotate(var(--dn-r, 0deg)); will-change: transform;
+  animation: dnFloatPhoto var(--dn-t, 7s) ease-in-out var(--dn-d, 0s) infinite;
+}
+#dn-root .dn-float:nth-child(1) { --dn-r: -6deg; --dn-t: 7s;   --dn-d: 0s;    top: 30px;  right: calc(50% + 538px + var(--dn-dx)); }
+#dn-root .dn-float:nth-child(2) { --dn-r: 4deg;  --dn-t: 8s;   --dn-d: -2.4s; top: 236px; right: calc(50% + 538px); }
+#dn-root .dn-float:nth-child(3) { --dn-r: -3deg; --dn-t: 7.5s; --dn-d: -4.8s; top: 380px; right: calc(50% + 538px + var(--dn-dx) * 0.6); }
+#dn-root .dn-float:nth-child(4) { --dn-r: 5deg;  --dn-t: 7.8s; --dn-d: -1.2s; top: 44px;  left: calc(50% + 538px + var(--dn-dx) * 0.5); }
+#dn-root .dn-float:nth-child(5) { --dn-r: -4deg; --dn-t: 7.2s; --dn-d: -3.6s; top: 192px; left: calc(50% + 538px + var(--dn-dx)); }
+#dn-root .dn-float:nth-child(6) { --dn-r: 3deg;  --dn-t: 8.4s; --dn-d: -6s;   top: 412px; left: calc(50% + 538px); }
+#dn-root .dn-float:nth-child(7) { --dn-r: -5deg; --dn-t: 8s;   --dn-d: -1.8s; --dn-w: 104px; top: 54px; left: calc(50% - 512px); }
+#dn-root .dn-float:nth-child(8) { --dn-r: 6deg;  --dn-t: 7.4s; --dn-d: -4.2s; --dn-w: 92px;  top: 34px; right: calc(50% - 512px); }
+@keyframes dnFloatPhoto { 0%, 100% { transform: translateY(0) rotate(var(--dn-r, 0deg)); } 50% { transform: translateY(-10px) rotate(var(--dn-r, 0deg)); } }
+@media (max-width: 1199px) { #dn-root .dn-float:nth-child(-n+6) { display: none; } }
+@media (max-width: 991px) { #dn-root .dn-floats { display: none; } }
+@media (prefers-reduced-motion: reduce) { #dn-root .dn-float { animation: none; } }
 
 /* Patrons wall: one card, three tier rows, names as an even list */
 #dn-root .dn-patrons { padding: 40px 32px; border-top: 0; }
@@ -1277,7 +1304,7 @@ html.dn-active { scroll-behavior: smooth; }
           Give Now
           <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
         </a>
-        <a href="#dn-give-now" class='dn-btn-ghost'>Donation Options</a>
+        <a href="#dn-outcomes" class='dn-btn-ghost'>See the Outcomes</a>
       </div>
       <div class='dn-hero-trust' hidden style="display:none">
         <div class='dn-hero-trust-stat'><div class='dn-num'>100%</div><div class='dn-lbl'>Tax-deductible</div></div>
@@ -1286,7 +1313,7 @@ html.dn-active { scroll-behavior: smooth; }
       </div>
       <div class='dn-hero-legit'>
         <a class='dn-hero-seal' href="https://app.candid.org/profile/9676735/pulse-of-perseverance-82-3649154" target="_blank" rel="noopener" title="View our Candid profile"><img src="${IMG_BASE}candid-seal-platinum-2026.png" alt="Candid Platinum Seal of Transparency 2026" width="64" height="64"></a>
-        <div class='dn-hero-legit-text'><strong>Registered 501(c)(3) nonprofit</strong><span>EIN 82-3649154 &middot; Gifts are tax-deductible</span></div>
+        <div class='dn-hero-legit-text'><strong>Registered 501(c)(3) nonprofit</strong><span><span class='dn-nowrap'>EIN 82-3649154</span> &middot; <span class='dn-nowrap'>Platinum Transparency 2026</span></span></div>
       </div>
     </div>
     <div class='dn-hero-visual'>
@@ -1504,6 +1531,33 @@ html.dn-active { scroll-behavior: smooth; }
   </div>
 </section>
 
+<!-- ═══ OUTCOMES (Nov 28 2026, Thomas; above Trust and floating photos since Nov 30) ═══ -->
+<section class='dn-outcomes' id='dn-outcomes'>
+  <div class='dn-floats' aria-hidden="true">
+    <img class='dn-float' src="${IMG_BASE}float/selfie-2026.webp" alt="" width="240" height="300" loading="lazy" decoding="async">
+    <img class='dn-float' src="${IMG_BASE}float/cpr-2025.webp" alt="" width="240" height="180" loading="lazy" decoding="async">
+    <img class='dn-float' src="${IMG_BASE}float/scrubs-duo.webp" alt="" width="240" height="300" loading="lazy" decoding="async">
+    <img class='dn-float' src="${IMG_BASE}float/two-students.webp" alt="" width="240" height="180" loading="lazy" decoding="async">
+    <img class='dn-float' src="${IMG_BASE}float/lecture-2025.webp" alt="" width="240" height="300" loading="lazy" decoding="async">
+    <img class='dn-float' src="${IMG_BASE}float/panel.webp" alt="" width="240" height="180" loading="lazy" decoding="async">
+    <img class='dn-float' src="${IMG_BASE}float/mentoring-2025.webp" alt="" width="240" height="180" loading="lazy" decoding="async">
+    <img class='dn-float' src="${IMG_BASE}float/event-2026.webp" alt="" width="240" height="300" loading="lazy" decoding="async">
+  </div>
+  <div class='dn-outcomes-inner'>
+    <div class='dn-section-header'>
+      <span class="dn-section-tag dn-tag-crimson">Outcomes</span>
+      <h2>Outcomes you can <span class="dn-accent">see</span>.</h2>
+      <p>Students graduating, winning scholarships and stepping into white coats.</p>
+    </div>
+    <div class='dn-outcomes-strip'>
+      <figure class='dn-outcome'><img src="${IMG_BASE}outcome-graduation.webp" alt="A P3 student in cap and gown on graduation day with his mentor" width="480" height="600" loading="lazy"><figcaption>Graduation day</figcaption></figure>
+      <figure class='dn-outcome'><img src="${IMG_BASE}outcome-white-coat.webp" alt="A mentor in his white coat beside his mentee in scrubs" width="480" height="600" loading="lazy"><figcaption>Mentor and mentee</figcaption></figure>
+      <figure class='dn-outcome'><img src="${IMG_BASE}outcome-gala.webp" alt="A scholarship winner holding her certificate at the P3 scholarship gala" width="480" height="600" loading="lazy"><figcaption>Scholarship gala</figcaption></figure>
+      <figure class='dn-outcome'><img src="${IMG_BASE}outcome-coats.webp" alt="A student and a physician in white coats at a white coat ceremony" width="480" height="600" loading="lazy"><figcaption>White coat ceremony</figcaption></figure>
+    </div>
+  </div>
+</section>
+
 <!-- ═══ TRUST ═══ -->
 <section class='dn-trust'>
   <div class='dn-trust-inner'>
@@ -1534,22 +1588,6 @@ html.dn-active { scroll-behavior: smooth; }
     </div>
   </div>
 </section>
-<!-- ═══ OUTCOMES (Nov 28 2026, Thomas) ═══ -->
-<section class='dn-outcomes' id='dn-outcomes'>
-  <div class='dn-outcomes-inner'>
-    <div class='dn-section-header'>
-      <span class="dn-section-tag dn-tag-crimson">Outcomes</span>
-      <h2>Outcomes you can <span class="dn-accent">see</span>.</h2>
-      <p>Students graduating, winning scholarships and stepping into white coats.</p>
-    </div>
-    <div class='dn-outcomes-strip'>
-      <figure class='dn-outcome'><img src="${IMG_BASE}outcome-graduation.webp" alt="A P3 student in cap and gown on graduation day with his mentor" width="480" height="600" loading="lazy"><figcaption>Graduation day</figcaption></figure>
-      <figure class='dn-outcome'><img src="${IMG_BASE}outcome-white-coat.webp" alt="A mentor in his white coat beside his mentee in scrubs" width="480" height="600" loading="lazy"><figcaption>Mentor and mentee</figcaption></figure>
-      <figure class='dn-outcome'><img src="${IMG_BASE}outcome-gala.webp" alt="A scholarship winner holding her certificate at the P3 scholarship gala" width="480" height="600" loading="lazy"><figcaption>Scholarship gala</figcaption></figure>
-      <figure class='dn-outcome'><img src="${IMG_BASE}outcome-coats.webp" alt="A student and a physician in white coats at a white coat ceremony" width="480" height="600" loading="lazy"><figcaption>White coat ceremony</figcaption></figure>
-    </div>
-  </div>
-</section>
 
 <!-- ═══ IMPACT REPORT (Nov 29 2026) ═══ -->
 <section class='dn-report' id='dn-report'>
@@ -1564,7 +1602,7 @@ html.dn-active { scroll-behavior: smooth; }
         <p>Mentorship, scholarships, student milestones and our financials, all in one report.</p>
       </div>
       <a class='dn-btn-primary' href="https://drive.google.com/file/d/1Z4Ut00CNDaDnOla9-gCBinfzL8AKMzG2/view?usp=drive_link" target="_blank" rel="noopener">
-        Download the Impact Report
+        Download
         <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v12"/><polyline points="6 11 12 17 18 11"/><line x1="5" y1="20" x2="19" y2="20"/></svg>
       </a>
     </div>
@@ -1787,6 +1825,26 @@ html.dn-active { scroll-behavior: smooth; }
       });
     });
     if (location.hash === '#dn-give-now') setTimeout(function() { goGive(false); }, 60);
+  })();
+
+  // Links to the Outcomes section (hero "See the Outcomes", Nov 30 2026): land with the section tag just under the fixed bar.
+  (function outcomesAnchors() {
+    var sec = root.querySelector('#dn-outcomes');
+    if (!sec) return;
+    var still = window.matchMedia ? window.matchMedia('(prefers-reduced-motion: reduce)') : null;
+    function goOutcomes(smooth) {
+      var nav = document.querySelector('.p3-nav'), navH = nav ? nav.offsetHeight : 64;
+      var y = sec.getBoundingClientRect().top + window.pageYOffset - navH + 8;
+      window.scrollTo({ top: Math.max(0, y), behavior: smooth && !(still && still.matches) ? 'smooth' : 'auto' });
+    }
+    root.querySelectorAll('a[href="#dn-outcomes"]').forEach(function(a) {
+      a.addEventListener('click', function(e) {
+        e.preventDefault(); e.stopPropagation();
+        goOutcomes(true);
+        if (history.replaceState) history.replaceState(null, '', '#dn-outcomes');
+      });
+    });
+    if (location.hash === '#dn-outcomes') setTimeout(function() { goOutcomes(false); }, 60);
   })();
 
   // In-app browsers (Instagram, Facebook, Messenger, LinkedIn, TikTok, Snapchat, X): they have no tabs, and some drop or

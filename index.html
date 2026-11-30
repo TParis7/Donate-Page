@@ -1015,7 +1015,7 @@ ul { list-style: none; }
 .report-cover img { display: block; width: 100%; height: auto; aspect-ratio: 600 / 777; }
 .report .section-header { text-align: left; margin-bottom: 0; }
 .report .section-header h2 { color: #fff; max-width: none; margin: 0; }
-.report .section-header p { color: rgba(255,255,255,0.7); max-width: 520px; margin: 12px 0 0; }
+.report .section-header p { color: rgba(255,255,255,0.7); max-width: 620px; margin: 12px 0 0; }
 .report .btn-primary { margin-top: 24px; }
 
 /* Outcomes: four framed photos in a staggered strip (P3-owned photos from Drive) */
@@ -1029,6 +1029,33 @@ ul { list-style: none; }
 .outcome:hover { transform: translateY(-8px); }
 .outcome img { display: block; width: 100%; height: auto; aspect-ratio: 4 / 5; object-fit: cover; border-radius: 6px; }
 .outcome figcaption { font-size: 12px; font-weight: 600; color: var(--light-text); text-align: center; padding: 9px 4px 10px; line-height: 1.3; }
+
+/* Outcomes: small framed photos floating in the gutters and beside the headline (Thomas, Nov 30 2026: "keep the photo collage motif").
+   Same idea as the .fm-gs-bubble circles on /for-students, as polaroids. Decorative; desktop only; still under reduced motion. */
+.outcomes { position: relative; scroll-margin-top: 24px; }
+.outcomes-inner { position: relative; z-index: 1; }
+.floats { position: absolute; inset: 0; pointer-events: none; z-index: 0; }
+.float {
+  --w: clamp(84px, calc(50vw - 560px), 128px);
+  --dx: clamp(0px, calc((50vw - 640px) * 0.3), 26px);
+  position: absolute; display: block; width: var(--w); height: auto; max-width: none;
+  padding: 6px 6px 18px; background: #fff; border-radius: 4px;
+  box-shadow: 0 14px 26px -14px rgba(74,16,32,0.42), 0 0 0 1px rgba(0,0,0,0.05);
+  transform: rotate(var(--r, 0deg)); will-change: transform;
+  animation: dnFloatPhoto var(--t, 7s) ease-in-out var(--d, 0s) infinite;
+}
+.float:nth-child(1) { --r: -6deg; --t: 7s;   --d: 0s;    top: 30px;  right: calc(50% + 538px + var(--dx)); }
+.float:nth-child(2) { --r: 4deg;  --t: 8s;   --d: -2.4s; top: 236px; right: calc(50% + 538px); }
+.float:nth-child(3) { --r: -3deg; --t: 7.5s; --d: -4.8s; top: 380px; right: calc(50% + 538px + var(--dx) * 0.6); }
+.float:nth-child(4) { --r: 5deg;  --t: 7.8s; --d: -1.2s; top: 44px;  left: calc(50% + 538px + var(--dx) * 0.5); }
+.float:nth-child(5) { --r: -4deg; --t: 7.2s; --d: -3.6s; top: 192px; left: calc(50% + 538px + var(--dx)); }
+.float:nth-child(6) { --r: 3deg;  --t: 8.4s; --d: -6s;   top: 412px; left: calc(50% + 538px); }
+.float:nth-child(7) { --r: -5deg; --t: 8s;   --d: -1.8s; --w: 104px; top: 54px; left: calc(50% - 512px); }
+.float:nth-child(8) { --r: 6deg;  --t: 7.4s; --d: -4.2s; --w: 92px;  top: 34px; right: calc(50% - 512px); }
+@keyframes dnFloatPhoto { 0%, 100% { transform: translateY(0) rotate(var(--r, 0deg)); } 50% { transform: translateY(-10px) rotate(var(--r, 0deg)); } }
+@media (max-width: 1199px) { .float:nth-child(-n+6) { display: none; } }
+@media (max-width: 991px) { .floats { display: none; } }
+@media (prefers-reduced-motion: reduce) { .float { animation: none; } }
 
 /* Patrons wall: one card, three tier rows, names as an even list */
 .patrons { padding: 40px 32px; border-top: 0; }
@@ -1266,7 +1293,7 @@ ul { list-style: none; }
           Give Now
           <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
         </a>
-        <a href="#give-now" class="btn-ghost">Donation Options</a>
+        <a href="#outcomes" class="btn-ghost">See the Outcomes</a>
       </div>
       <div class="hero-trust" hidden style="display:none">
         <div class="hero-trust-stat">
@@ -1281,7 +1308,7 @@ ul { list-style: none; }
       </div>
       <div class='hero-legit'>
         <a class='hero-seal' href="https://app.candid.org/profile/9676735/pulse-of-perseverance-82-3649154" target="_blank" rel="noopener" title="View our Candid profile"><img src="candid-seal-platinum-2026.png" alt="Candid Platinum Seal of Transparency 2026" width="64" height="64"></a>
-        <div class='hero-legit-text'><strong>Registered 501(c)(3) nonprofit</strong><span>EIN 82-3649154 &middot; Gifts are tax-deductible</span></div>
+        <div class='hero-legit-text'><strong>Registered 501(c)(3) nonprofit</strong><span><span class='nowrap'>EIN 82-3649154</span> &middot; <span class='nowrap'>Platinum Transparency 2026</span></span></div>
       </div>
     </div>
     <div class="hero-visual">
@@ -1572,6 +1599,33 @@ ul { list-style: none; }
   </div>
 </section>
 
+<!-- ═══ OUTCOMES (Nov 28 2026, Thomas; above Trust and floating photos since Nov 30) ═══ -->
+<section class='outcomes' id='outcomes'>
+  <div class='floats' aria-hidden="true">
+    <img class='float' src="float/selfie-2026.webp" alt="" width="240" height="300" loading="lazy" decoding="async">
+    <img class='float' src="float/cpr-2025.webp" alt="" width="240" height="180" loading="lazy" decoding="async">
+    <img class='float' src="float/scrubs-duo.webp" alt="" width="240" height="300" loading="lazy" decoding="async">
+    <img class='float' src="float/two-students.webp" alt="" width="240" height="180" loading="lazy" decoding="async">
+    <img class='float' src="float/lecture-2025.webp" alt="" width="240" height="300" loading="lazy" decoding="async">
+    <img class='float' src="float/panel.webp" alt="" width="240" height="180" loading="lazy" decoding="async">
+    <img class='float' src="float/mentoring-2025.webp" alt="" width="240" height="180" loading="lazy" decoding="async">
+    <img class='float' src="float/event-2026.webp" alt="" width="240" height="300" loading="lazy" decoding="async">
+  </div>
+  <div class='outcomes-inner'>
+    <div class='section-header'>
+      <span class="section-tag tag-crimson">Outcomes</span>
+      <h2>Outcomes you can <span class="accent">see</span>.</h2>
+      <p>Students graduating, winning scholarships and stepping into white coats.</p>
+    </div>
+    <div class='outcomes-strip'>
+      <figure class='outcome'><img src="outcome-graduation.webp" alt="A P3 student in cap and gown on graduation day with his mentor" width="480" height="600" loading="lazy"><figcaption>Graduation day</figcaption></figure>
+      <figure class='outcome'><img src="outcome-white-coat.webp" alt="A mentor in his white coat beside his mentee in scrubs" width="480" height="600" loading="lazy"><figcaption>Mentor and mentee</figcaption></figure>
+      <figure class='outcome'><img src="outcome-gala.webp" alt="A scholarship winner holding her certificate at the P3 scholarship gala" width="480" height="600" loading="lazy"><figcaption>Scholarship gala</figcaption></figure>
+      <figure class='outcome'><img src="outcome-coats.webp" alt="A student and a physician in white coats at a white coat ceremony" width="480" height="600" loading="lazy"><figcaption>White coat ceremony</figcaption></figure>
+    </div>
+  </div>
+</section>
+
 <!-- ═══════════════ TRUST / VERIFICATION ═══════════════ -->
 <section class="trust">
   <div class="trust-inner">
@@ -1603,22 +1657,6 @@ ul { list-style: none; }
 
   </div>
 </section>
-<!-- ═══ OUTCOMES (Nov 28 2026, Thomas) ═══ -->
-<section class='outcomes' id='outcomes'>
-  <div class='outcomes-inner'>
-    <div class='section-header'>
-      <span class="section-tag tag-crimson">Outcomes</span>
-      <h2>Outcomes you can <span class="accent">see</span>.</h2>
-      <p>Students graduating, winning scholarships and stepping into white coats.</p>
-    </div>
-    <div class='outcomes-strip'>
-      <figure class='outcome'><img src="outcome-graduation.webp" alt="A P3 student in cap and gown on graduation day with his mentor" width="480" height="600" loading="lazy"><figcaption>Graduation day</figcaption></figure>
-      <figure class='outcome'><img src="outcome-white-coat.webp" alt="A mentor in his white coat beside his mentee in scrubs" width="480" height="600" loading="lazy"><figcaption>Mentor and mentee</figcaption></figure>
-      <figure class='outcome'><img src="outcome-gala.webp" alt="A scholarship winner holding her certificate at the P3 scholarship gala" width="480" height="600" loading="lazy"><figcaption>Scholarship gala</figcaption></figure>
-      <figure class='outcome'><img src="outcome-coats.webp" alt="A student and a physician in white coats at a white coat ceremony" width="480" height="600" loading="lazy"><figcaption>White coat ceremony</figcaption></figure>
-    </div>
-  </div>
-</section>
 
 <!-- ═══ IMPACT REPORT (Nov 29 2026) ═══ -->
 <section class='report' id='report'>
@@ -1633,7 +1671,7 @@ ul { list-style: none; }
         <p>Mentorship, scholarships, student milestones and our financials, all in one report.</p>
       </div>
       <a class='btn-primary' href="https://drive.google.com/file/d/1Z4Ut00CNDaDnOla9-gCBinfzL8AKMzG2/view?usp=drive_link" target="_blank" rel="noopener">
-        Download the Impact Report
+        Download
         <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v12"/><polyline points="6 11 12 17 18 11"/><line x1="5" y1="20" x2="19" y2="20"/></svg>
       </a>
     </div>
@@ -1915,6 +1953,11 @@ document.querySelectorAll('.amount-grid').forEach(grid => {
   }
   if (give) document.querySelectorAll('a[href="#give-now"]').forEach(function (a) {
     a.addEventListener('click', function (e) { if (!phone.matches) return; e.preventDefault(); goGive(true); history.replaceState(null, '', '#give-now'); });
+  });
+  var outc = document.getElementById('outcomes');
+  if (outc) document.querySelectorAll('a[href="#outcomes"]').forEach(function (a) {
+    a.addEventListener('click', function (e) { e.preventDefault(); var navH = navEl ? navEl.offsetHeight : 64;
+      window.scrollTo({ top: Math.max(0, outc.getBoundingClientRect().top + window.pageYOffset - navH + 8), behavior: still.matches ? 'auto' : 'smooth' }); history.replaceState(null, '', '#outcomes'); });
   });
   if (/Instagram|FBAN|FBAV|FB_IAB|FBIOS|Messenger|LinkedInApp|musical_ly|TikTok|BytedanceWebview|Bytedance|Snapchat|Twitter/i.test(navigator.userAgent || ''))
     document.querySelectorAll('a[target="_blank"]').forEach(function (a) { a.removeAttribute('target'); });
