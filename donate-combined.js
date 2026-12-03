@@ -1610,7 +1610,8 @@ html.dn-active { scroll-behavior: smooth; }
 </section>
 
 <!-- ═══ PATRONS WALL ═══ -->
-<section class='dn-patrons' id='dn-patrons'>
+<!-- Hidden Dec 2 2026: hidden for now, kept for later. Remove hidden and the display:none style to bring it back. -->
+<section class='dn-patrons' id='dn-patrons' hidden style="display:none">
   <div class='dn-patrons-inner'>
     <div class='dn-section-header'>
       <span class="dn-section-tag dn-tag-crimson">Patrons Wall</span>
